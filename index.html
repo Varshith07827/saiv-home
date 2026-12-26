@@ -1,41 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home · V</title>
-<meta name="description" content="V's personal space: taste, interests, hobbies and a blog.">
-<meta property="og:title" content="Home · V">
-<meta property="og:description" content="Taste, interests, hobbies and a blog.">
+<title>Home, V’s house</title>
+<meta name="description" content="V's personal space: films, hobbies, beliefs and a blog.">
+<meta property="og:title" content="Come on in.">
+<meta property="og:description" content="Films, hobbies, beliefs and a blog.">
 <meta property="og:url" content="https://home.saiv.me/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23371421'/%3E%3Cpath d='M14 14h10l9 27 9-27h8L36 52h-7z' fill='%23f0d9c8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#14100f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d11a1c'/%3E%3Cpath d='M14 14h10l9 27 9-27h8L36 52h-7z' fill='%23f6eddc'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --wall: #371421; --light: #54202f; --ink: #f0d9c8; --soft: #cda694; }
+/* the same three paints as the corridor's painted look */
+:root { --red: #d11a1c; --black: #14100f; --cream: #f6eddc; --shade: #7a090f; --pad: clamp(1.25rem, 5vw, 5rem); }
 * { box-sizing: border-box; margin: 0; }
-body { min-height: 100svh; display: grid; place-items: center; padding: clamp(1.2rem, 5vw, 4rem); background: radial-gradient(ellipse 60% 70% at 50% 38%, var(--light), var(--wall) 75%) var(--wall); color: var(--ink); font: 400 1.15rem/1.6 Spectral, Georgia, serif; }
-a { color: inherit; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-main { width: min(38rem, 100%); }
-.frame { padding: clamp(2.4rem, 9vw, 5.5rem) clamp(1.2rem, 5vw, 3rem); border: 1px solid var(--soft); outline: 1px solid #cda69455; outline-offset: 10px; text-align: center; }
-h1 { font: 400 clamp(3rem, 12vw, 6.2rem)/1 Gloock, Georgia, serif; }
-.frame p { margin-top: 1.2rem; font-style: italic; color: var(--soft); }
-.label { margin: 2.6rem 0 0 auto; width: fit-content; max-width: 17rem; font-size: 1rem; }
-.label p + p { margin-top: .5rem; }
+html { scroll-behavior: smooth; background: var(--black); }
+body { color: var(--cream); font: 500 1.2rem/1.6 Spectral, Georgia, serif; overflow-x: clip; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+h1, h2 { font: 400 clamp(2.6rem, 6.2vw, 6rem)/.98 Gloock, Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+
+/* ---------- the street ---------- */
+.street { --sky: var(--black); --far: var(--shade); --sea: var(--shade); --disc: var(--cream); --glint: var(--cream); --slab: var(--cream); --say: var(--cream); --grain: .3; position: relative; height: 100svh; min-height: 34rem; background: var(--sky); color: var(--say); overflow: hidden; }
+.day .street { --sky: var(--cream); --far: var(--black); --sea: var(--black); --disc: var(--red); --slab: var(--black); --say: var(--black); --grain: .13; }
+.street::after { content: ""; position: absolute; inset: 0; opacity: var(--grain); pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520'%3E%3Cfilter id='b' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .02 0 0 0 0 .02 0 3.4 0 0 -1.75'/%3E%3C/filter%3E%3Crect width='900' height='520' filter='url(%23b)'/%3E%3C/svg%3E"); } /* brush hairs */
+.street > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hello { position: relative; z-index: 1; padding: var(--pad); width: min(43%, 44rem); pointer-events: none; } .hello > * { pointer-events: auto; }
+.hello h1 { font-size: clamp(4rem, 11.5vw, 12.5rem); line-height: .86; }
+.hello p { margin-top: 1.6rem; max-width: 27ch; text-wrap: balance; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.4; }
+.hello nav { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); max-width: 25rem; } .hello nav a { padding: .4rem 0; }
+
+/* a window: --g glass, --f shapes, --a the red. Lit ones glow cream. */
+.w, .art { --g: var(--black); --f: var(--shade); --a: var(--shade); }
+.day .w { --f: var(--cream); --a: var(--red); }
+.w.on, .art.on { --g: var(--cream); --f: var(--black); --a: var(--red); }
+symbol * { transition: fill .5s, stroke .5s; }
+.G { fill: var(--g); } .F { fill: var(--f); } .A { fill: var(--a); } .Fs { fill: none; stroke: var(--f); stroke-width: 7; stroke-linecap: square; } .As { fill: none; stroke: var(--a); stroke-width: 7; }
+.w { cursor: pointer; } .w .hot { fill: none; stroke: var(--cream); stroke-width: 7; opacity: 0; } .w:hover .hot { opacity: 1; } .day .w:hover .hot { stroke: var(--black); }
+
+/* the film wall: title cards of our own, in three paints */
+.wall { grid-column: 1 / -1; margin-top: clamp(1rem, 4vw, 3.5rem); } .wall h3 { font: 400 clamp(1.8rem, 3vw, 2.8rem)/1.1 Gloock, Georgia, serif; } .wall h4 { font: inherit; margin-bottom: .6rem; }
+.films { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: clamp(.9rem, 1.8vw, 1.7rem) clamp(2rem, 5vw, 5rem); margin-top: 1.4rem; } .films ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.8vw, 1.7rem); }
+.film { container-type: inline-size; aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: space-between; padding: 8%; } .film b { font: 400 13.4cqi/1.04 Gloock, Georgia, serif; } .film svg { width: 90%; align-self: center; overflow: visible; }
+.film.red { --g: var(--red); --f: var(--black); --a: var(--cream); } .film.cream { --g: var(--cream); --f: var(--black); --a: var(--red); } .film.black { --g: var(--black); --f: var(--cream); --a: var(--red); box-shadow: inset 0 0 0 4px var(--cream); }
+
+/* ---------- the rooms ---------- */
+.room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 6vw, 7rem); align-items: center; min-height: min(100svh, 62rem); padding: clamp(3.5rem, 8vw, 7rem) var(--pad); }
+.room:nth-of-type(even) .art { order: 2; }
+.red { background: var(--red); } .black { background: var(--black); } .cream { background: var(--cream); color: var(--black); }
+.art { width: 100%; max-height: 74svh; }
+.say > * + * { margin-top: 1.4rem; } .say > h2 + * { margin-top: 1.9rem; } .say { font-size: clamp(1.2rem, 1.55vw, 1.5rem); max-width: 38rem; }
+.creed li + li { margin-top: 1.1rem; } .creed b { display: block; font: 400 1.55rem/1.2 Gloock, Georgia, serif; }
+.go { display: inline-block; background: var(--cream); color: var(--black); padding: .65rem 1.3rem; text-decoration: none; font-weight: 600; } .go:hover { background: var(--black); color: var(--cream); } .black .go:hover { background: var(--red); }
+.shelf a { font: 400 1.9rem/1.2 Gloock, Georgia, serif; } .shelf li { padding: .7rem 0; border-top: 2px solid; } .shelf small { display: block; font-size: 1rem; }
+.door { min-height: 0; display: block; } .door h2 { max-width: 14ch; } .door ul { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .4rem 2rem; } .door li a { display: inline-block; padding: .45rem 0; } .door .off { margin-top: 2.4rem; }
+
+@media (max-aspect-ratio: 1/1) { /* upright screens: words in the sky, house below */
+  .street { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
+  .street > svg { position: static; flex: none; width: 214vw; height: auto; margin: -2.5rem 0 0 -85vw; }
+  .hello { order: -1; width: 100%; padding-bottom: 0; } .hello h1 { font-size: clamp(4.2rem, 21vw, 11rem); } .hello p { max-width: 30ch; }
+}
+@media (max-width: 50rem) { .films { grid-template-columns: 1fr; } .room { grid-template-columns: minmax(0, 1fr); min-height: 0; } .room:nth-of-type(even) .art { order: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } symbol * { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="frame">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="films" viewBox="0 0 240 200"><rect class="G" width="240" height="200"/>
+    <path class="A" d="M154 92 22 26v104z"/><path class="F" d="M10 16h12v128H10z"/>
+    <path class="F" d="M152 78h66v40h-66zM140 84h14v18h-14zM168 118h12l-10 82h-10zM196 118h12l14 82h-10z"/><circle class="F" cx="166" cy="54" r="24"/><circle class="F" cx="212" cy="50" r="24"/><circle class="G" cx="166" cy="54" r="7"/><circle class="G" cx="212" cy="50" r="7"/>
+    <path class="F" d="M34 200c0-20 10-26 14-28a16 16 0 1 1 20 0c4 2 14 8 14 28zM88 200c0-16 9-22 13-24a14 14 0 1 1 18 0c4 2 13 8 13 24z"/></symbol>
+  <symbol id="printer" viewBox="0 0 240 200"><rect class="G" width="240" height="200"/>
+    <path class="F" d="M46 26h120v142H46zM56 36v116h100V36z" fill-rule="evenodd"/><path class="F" d="M36 164h140v24H36zM68 144h76v8H68zM56 66h100v9H56zM96 58h26v30H96zM104 88h10l-5 9z"/>
+    <path class="A" d="M88 144c-8-14-6-22 4-28 5-4 6-9 4-15h26c-2 6-1 11 4 15 10 6 12 14 4 28z"/>
+    <circle class="A" cx="204" cy="120" r="27"/><circle class="G" cx="204" cy="120" r="9"/><path class="F" d="M172 188h68v8h-68zM200 147h8v41h-8z"/><path class="Fs" d="M190 96C176 40 150 8 110 14v42" style="stroke-width: 4"/></symbol>
+  <symbol id="desk" viewBox="0 0 240 200"><rect class="G" width="240" height="200"/>
+    <path class="A" d="M62 62l-52 86h100z"/><path class="F" d="M0 148h240v13H0zM18 161h11v39H18zM211 161h11v39h-11z"/><path class="F" d="M44 40h34l12 26H34z"/><path class="Fs" d="M62 42 88 20l26 60v66"/>
+    <path class="F" d="M126 88h84v50h-84zM160 138h16v10h-16z"/><path class="G" d="M133 95h70v36h-70z"/><path class="F" d="M139 103h34v5h-34zM139 113h50v5h-50zM139 123h24v5h-24z"/>
+    <circle class="F" cx="182" cy="44" r="29"/><circle class="G" cx="182" cy="44" r="22"/><path class="As" d="M182 28v16h13" style="stroke-width: 5"/></symbol>
+  <symbol id="lights" viewBox="0 0 240 200"><rect class="G" width="240" height="200"/>
+    <path class="F" d="M84 8h72q8 0 8 8v168q0 8-8 8H84q-8 0-8-8V16q0-8 8-8z"/><circle class="G" cx="120" cy="60" r="20"/><circle class="F" cx="112" cy="60" r="6"/><circle class="F" cx="128" cy="60" r="6"/>
+    <path class="As" d="M92 74a31 31 0 0 1 9-39M112 30a31 31 0 0 1 37 20M150 68a31 31 0 0 1-38 22"/>
+    <path class="As" d="M62 44 34 30M60 66H26M62 88l-28 14M178 44l28-14M180 66h34M178 88l28 14"/></symbol>
+  <symbol id="notes" viewBox="0 0 240 200"><rect class="G" width="240" height="200"/>
+    <path class="F" d="M120 66C96 48 56 46 24 56v92c32-10 72-8 96 10 24-18 64-20 96-10V56c-32-10-72-8-96 10z"/><path class="G" d="M116 76C94 62 62 60 34 67v68c28-6 60-4 82 8zM124 76c22-14 54-16 82-9v68c-28-6-60-4-82 8z"/>
+    <path class="A" d="M196 14l16 12-62 84-20 10 4-22z"/></symbol>
+</svg>
+
+<header class="street" id="street">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g>
+      <circle id="disc" cx="1070" cy="110" r="78" style="fill: var(--disc)"/>
+      <!-- the bay and the headland with its lighthouse -->
+      <path style="fill: var(--sea)" d="M-20 668h1640v150H-20z"/>
+      <path style="fill: var(--far)" d="M1290 672c40-50 90-92 150-104 70-12 120 20 200 10v94z"/><path style="fill: var(--slab)" d="M1512 506h20l5 66h-30zM1508 492h28v10h-28z"/><path style="fill: var(--red)" d="M1511 526h22l1 15h-24z"/>
+      <path style="fill: none; stroke: var(--glint); stroke-width: 5" d="M40 700h150M250 716h90M120 742h210M420 730h130M30 772h120M300 774h180M560 764h70M1380 706h110M1420 738h170M1350 762h90"/>
+      <path style="fill: var(--black)" d="M-20 806h1640v120H-20z"/>
+      <!-- coconut palm -->
+      <g transform="matrix(-.86 0 0 .86 1938 108)">
+      <path style="fill: var(--far)" d="M556 812c-6-130 4-250 44-372l16 6c-34 120-44 240-32 366z"/>
+      <path style="fill: var(--far)" d="M608 446c-60-52-130-46-170 14 58-22 112-20 170-14zM608 446c-40-78-112-104-176-74 70 8 120 34 176 74zM608 446c-6-84-50-134-120-140 58 34 88 78 120 140zM608 446c34-76 88-104 152-86-64 16-104 42-152 86zM608 446c66-40 128-28 160 34-52-28-104-34-160-34zM608 446c-46 6-104 40-122 108 36-48 74-76 122-108zM608 446c48 14 88 54 92 116-26-46-54-80-92-116z"/><circle cx="598" cy="462" r="13" style="fill: var(--far)"/><circle cx="620" cy="464" r="13" style="fill: var(--far)"/>
+      </g>
+      <!-- the house: flat roof, water tank, sunshades -->
+      <path style="fill: var(--far)" d="M1176 214h112v88h-112zM1184 196h96v14h-96zM1206 182h52v12h-52z"/><path style="fill: none; stroke: var(--sky); stroke-width: 4" d="M1176 236h112M1176 258h112M1176 280h112"/>
+      <path fill="#d11a1c" d="M770 172h232v136H770zM676 300h668v510H676z"/>
+      <path fill="#7a090f" d="M1288 300h56v510h-56zM968 172h34v128h-34z"/>
+      <path style="fill: var(--slab)" d="M752 156h268v18H752zM660 290h700v18H660zM660 548h700v16H660z"/>
+      <path fill="#14100f" d="M668 798h684v16H668z"/>
+      <path style="fill: var(--cream)" d="M972 790h146v20H972zM986 776h118v16H986z"/>
+      <!-- windows, each with its slab -->
+      <g fill="#14100f"><path d="M718 340h236v16H718zM1022 340h236v16h-236zM712 588h224v14H712zM1144 588h118v14h-118zM806 196h144v10H806z"/></g>
+      <g class="w" data-to="cinema"><rect x="722" y="356" width="228" height="170" fill="#14100f"/><use href="#films" x="732" y="364" width="208" height="154" preserveAspectRatio="none"/><rect class="hot" x="722" y="356" width="228" height="170"/><title>Films</title></g>
+      <g class="w" data-to="beliefs"><rect x="1026" y="356" width="228" height="170" fill="#14100f"/><use href="#desk" x="1036" y="364" width="208" height="154" preserveAspectRatio="none"/><rect class="hot" x="1026" y="356" width="228" height="170"/><title>Beliefs</title></g>
+      <g class="w" data-to="workshop"><rect x="716" y="602" width="216" height="162" fill="#14100f"/><use href="#printer" x="726" y="610" width="196" height="146" preserveAspectRatio="none"/><rect class="hot" x="716" y="602" width="216" height="162"/><title>3D printing</title></g>
+      <g class="w" data-to="glyphs"><rect x="1148" y="602" width="110" height="148" fill="#14100f"/><svg x="1156" y="610" width="94" height="132" viewBox="52 0 136 200" preserveAspectRatio="none"><use href="#lights" width="240" height="200"/></svg><rect class="hot" x="1148" y="602" width="110" height="148"/><title>Phone lights</title></g>
+      <g class="w" data-to="blog"><rect x="814" y="206" width="128" height="84" fill="#14100f"/><use href="#notes" x="820" y="211" width="116" height="74" preserveAspectRatio="none"/><rect class="hot" x="814" y="206" width="128" height="84"/><title>Blog</title></g>
+      <g class="w on" data-to="door"><path fill="#14100f" d="M984 590h122v188H984z"/><path fill="#f6eddc" d="M994 600h102v178H994z"/><path fill="#14100f" d="M994 600h64v178h-64z"/><path fill="#d11a1c" d="M1004 612h44v62h-44zM1004 688h44v74h-44z"/><circle cx="1052" cy="684" r="6" fill="#f6eddc"/><rect class="hot" x="984" y="590" width="122" height="188"/><title>The door</title></g>
+    </g>
+  </svg>
+  <div class="hello">
     <h1>Come on in.</h1>
-    <p>The walls are still bare.</p>
+    <p>This is V’s house, by the sea. <span id="time">Pick a window.</span></p>
+    <nav aria-label="Rooms"><a href="#cinema">Films</a><a href="#beliefs">Beliefs</a><a href="#workshop">3D printing</a><a href="#glyphs">Phone lights</a><a href="#blog">Blog</a><a href="#door">The door</a></nav>
   </div>
-  <div class="label">
-    <p>V’s personal space. Taste, interests, hobbies and a blog will hang here.</p>
-    <p><a href="https://www.saiv.me/">Back to saiv.me</a></p>
+</header>
+
+<main>
+<section class="room black" id="cinema">
+  <svg class="art on" viewBox="0 0 240 200" aria-hidden="true"><use href="#films" width="240" height="200"/></svg>
+  <div class="say">
+    <h2>Two movies a day</h2>
+    <p>I started out as the quiet kid who watched two movies a day. Somewhere along the way I co-founded a tech club, started running hackathons, and kept winning them.</p>
   </div>
+  <div class="wall">
+    <h3>My favourites</h3>
+    <div class="films">
+      <div><h4>From Christopher Nolan</h4><ul>
+        <li class="film red"><b>The Prestige</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M10 86h100v13H10zM32 22h56v66H32z"/><path class="A" d="M32 66h56v13H32z"/></svg></li>
+        <li class="film cream"><b>Inception</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M55 8h10v36H55zM16 44h88L65 108H55z"/><path class="A" d="M27 58h66l-8 13H35z"/></svg></li>
+        <li class="film black"><b>Interstellar</b><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="F" cx="60" cy="60" r="42"/><circle class="G" cx="60" cy="60" r="29"/><path class="A" d="M2 66c22-15 94-15 116 0-22 10-94 10-116 0z"/></svg></li>
+      </ul></div>
+      <div><ul>
+        <li class="film cream"><b>Fight Club</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="A" d="M22 48h76q12 0 12 12v26q0 12-12 12H22q-12 0-12-12V60q0-12 12-12z"/><path class="G" d="M30 63h60v20H30z"/><circle class="F" cx="34" cy="28" r="10"/><circle class="F" cx="58" cy="15" r="6"/><circle class="F" cx="80" cy="30" r="8"/></svg></li>
+        <li class="film black"><b>Pulp Fiction</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M34 42h52l-9 68H43z"/><path class="A" d="M28 44c0-26 64-26 64 0z"/><path class="F" d="M64 24 74 2l7 3-9 22zM50 24 41 2l-7 3 8 22z"/></svg></li>
+        <li class="film red"><b>Se7en</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M20 48h80v60H20z"/><path class="A" d="M20 48 4 28h46l10 20zM100 48l16-20H70L60 48z"/><path class="G" d="M55 48h10v60H55z"/></svg></li>
+      </ul></div>
+      <div><ul>
+        <li class="film black"><b>The Shawshank Redemption</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M20 20h60l28 17-28 9H20z"/><path class="A" d="M42 46h16v66H42z"/></svg></li>
+        <li class="film red"><b>Shutter Island</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="A" d="M46 30 0 12v38zM74 30l46-18v38z"/><path class="F" d="M44 20h32v20H44zM47 44h26l9 66H38z"/><path class="A" d="M44 66h32l2 16H42z"/></svg></li>
+        <li class="film cream"><b>Pirates of the Caribbean</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M6 80h108l-18 28H26zM55 8h8v74h-8z"/><path class="A" d="M66 16c28 8 34 32 32 56H66zM52 24C30 32 24 52 26 72h26z"/></svg></li>
+      </ul></div>
+      <div><ul>
+        <li class="film red"><b>(500) Days of Summer</b><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="A" cx="60" cy="60" r="27"/><path class="F" d="M55 4h10v20H55zM55 96h10v20H55zM4 55h20v10H4zM96 55h20v10H96zM17 25l8-8 14 14-8 8zM81 89l8-8 14 14-8 8zM17 95l14-14 8 8-14 14zM81 31l14-14 8 8-14 14z"/></svg></li>
+        <li class="film cream"><b>How to Lose a Guy in 10 Days</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M60 80C50 50 30 38 8 42c18 8 38 18 48 38zM60 80c10-30 30-42 52-38-18 8-38 18-48 38zM57 80C46 50 48 24 60 4c12 20 14 46 6 76zM56 82C40 66 22 64 10 74c16-1 32 3 44 10zM64 82c16-16 34-18 46-8-16-1-32 3-44 10z"/><path class="A" d="M36 80h48l-8 32H44z"/></svg></li>
+        <li class="film black"><b>Titanic</b><svg viewBox="0 0 120 120" aria-hidden="true"><path class="F" d="M4 82l26-44 16 13 18-41 24 38 12-7 16 41z"/><path class="A" d="M2 86h116v10H2zM18 102h84v9H18z"/></svg></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="room cream" id="beliefs">
+  <svg class="art on" viewBox="0 0 240 200" aria-hidden="true" style="--g: var(--red); --a: var(--cream)"><use href="#desk" width="240" height="200"/></svg>
+  <div class="say">
+    <h2>What I believe at 3 am</h2>
+    <ol class="creed">
+      <li><b>Chase craft, not clout.</b>A demo that works beats a deck that sells it.</li>
+      <li><b>Ship the rough version first.</b>The 3 AM prototype teaches me more than the plan ever did.</li>
+      <li><b>Top 1% is a habit.</b>Learn faster, build faster, ship better. Then do it again next week.</li>
+      <li><b>Pick problems that punch back.</b>Operating systems, payments, AI pipelines, and whatever a hackathon throws at me.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="room red" id="workshop">
+  <svg class="art on" viewBox="0 0 240 200" aria-hidden="true"><use href="#printer" width="240" height="200"/></svg>
+  <div class="say">
+    <h2>Retro Prints 3D</h2>
+    <p>My 3D printing business.</p>
+    <div id="shop"><p>The shop’s site isn’t up yet.</p></div>
+  </div>
+</section>
+
+<section class="room black" id="glyphs">
+  <svg class="art on" viewBox="0 0 240 200" aria-hidden="true"><use href="#lights" width="240" height="200"/></svg>
+  <div class="say">
+    <h2>36 lights on the back of a phone</h2>
+    <p>Glyph Studio is an app I made to draw light patterns for all 36 LEDs on the back of a Nothing Phone (3a).</p>
+    <p><a class="go" href="https://github.com/Varshith07827/Glyphs">See Glyph Studio on GitHub</a></p>
+  </div>
+</section>
+
+<section class="room cream" id="blog">
+  <svg class="art" viewBox="0 0 240 200" aria-hidden="true"><use href="#notes" width="240" height="200"/></svg>
+  <div class="say">
+    <h2>The blog</h2>
+    <div id="posts"><p>The light’s off up here. It comes on with the first post.</p></div>
+  </div>
+</section>
+
+<section class="room red door" id="door">
+  <h2>Every great story starts with a conversation.</h2>
+  <ul><li><a href="mailto:sandakavarshith@gmail.com">sandakavarshith@gmail.com</a></li><li><a href="https://www.linkedin.com/in/saivarshith-">LinkedIn</a></li><li><a href="https://github.com/Varshith07827">GitHub</a></li></ul>
+  <p class="off"><a href="https://www.saiv.me/">Back to saiv.me</a>, or <a href="https://work.saiv.me/">see the work side</a>.</p>
+</section>
 </main>
+
+<script>
+// V: fill these in. A post is { title, date, url }; any post keeps the blog's light on. SHOP is the Retro Prints 3D address.
+const POSTS = [{ title: 'This is version eleven', date: '27 December 2026', url: 'blog/version-eleven/' }], SHOP = '';
+
+const $ = s => document.querySelector(s), el = (tag, text, more) => Object.assign(document.createElement(tag), { textContent: text }, more);
+const list = (box, items, row) => { if (!items.length) return; const ul = el('ul', '', { className: 'shelf' }); for (const i of items) { const li = el('li', ''); li.append(...row(i)); ul.append(li); } $(box).replaceChildren(ul); };
+list('#posts', POSTS, p => [el('a', p.title, { href: p.url }), el('small', p.date)]);
+if (SHOP) $('#shop').replaceChildren(el('a', 'Visit the shop', { href: SHOP, className: 'go' }));
+$('#blog .art').classList.toggle('on', POSTS.length > 0);
+
+// Everything is drawn with straight edges, then given a painter's hand once: points along each outline are nudged by smooth noise.
+const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v - .5; };
+for (const e of document.querySelectorAll('symbol *, .film svg *, .street > svg :is(path, circle, rect):not(.hot, #disc)')) {
+  const k = e.closest('symbol') ? .62 : e.closest('.film') ? .4 : 1, a = n => +e.getAttribute(n), probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const d = e.tagName === 'circle' ? `M${a('cx') + a('r')} ${a('cy')}a${a('r')} ${a('r')} 0 1 1 ${-2 * a('r')} 0a${a('r')} ${a('r')} 0 1 1 ${2 * a('r')} 0z` : e.tagName === 'rect' ? `M${a('x')} ${a('y')}h${a('width')}v${a('height')}h${-a('width')}z` : e.getAttribute('d');
+  const drawn = d.split(/(?=M)/).map(part => {
+    probe.setAttribute('d', part); const len = probe.getTotalLength(), n = Math.max(3, Math.round(len / (5 * k))), pts = [];
+    for (let i = 0; i <= n; i++) { const { x, y } = probe.getPointAtLength(len * i / n), go = s => 9 * k * noise(x / (80 * k) + s, y / (80 * k)) + 3 * k * noise(x / (9 * k), y / (9 * k) + s); pts.push(`${(x + go(3)).toFixed(1)} ${(y + go(57)).toFixed(1)}`); }
+    return 'M' + pts.join('L') + (/z\s*$/.test(part) ? 'z' : '');
+  }).join('');
+  if (e.tagName !== 'path') { for (const { name, value } of e.attributes) probe.setAttribute(name, value); e.replaceWith(probe); probe.setAttribute('d', drawn); } else e.setAttribute('d', drawn);
+}
+
+// The street keeps Indian time. Add ?hour=14 to the address to see another hour.
+const ask = new URLSearchParams(location.search).get('hour'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lit = [...document.querySelectorAll('.w')].filter(w => w.dataset.to !== 'blog' || POSTS.length);
+let was;
+function tick() {
+  const now = new Date(), part = t => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', [t]: 'numeric', hourCycle: 'h23' }).format(now);
+  const h = ask === null ? part('hour') : Math.min(23, Math.max(0, +ask || 0)), m = ask === null ? part('minute') : 0, day = h >= 6 && h < 18, across = ((h + m / 60 - (day ? 6 : 18) + 24) % 24) / 12;
+  document.documentElement.className = day ? 'day' : 'night'; $('meta[name=theme-color]').content = day ? '#f6eddc' : '#14100f';
+  $('#disc').setAttribute('cx', 700 + 800 * across); $('#disc').setAttribute('cy', 330 - 215 * Math.sin(Math.PI * across));
+  $('#time').textContent = `It’s ${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'} here${day ? '. Pick a window.' : ' and the lights are on. Pick a window.'}`;
+  if (day !== was) lit.forEach((w, i) => setTimeout(() => w.classList.toggle('on', !day || w.dataset.to === 'door'), calm || day ? 0 : 500 + i * 260));
+  was = day;
+}
+tick(); setInterval(tick, 20000);
+for (const w of document.querySelectorAll('.w')) w.onclick = () => { location.hash = w.dataset.to; };
+</script>
 </body>
 </html>
